@@ -3,128 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buscador AF Cursos Catalogo 2026</title>
+  <title>Buscador de Cursos Vitaly 2026</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', sans-serif; background: #0d1117; color: #e6edf3; min-height: 100vh; }
-    header { background: linear-gradient(135deg, #1f6feb, #388bfd); padding: 30px 20px; text-align: center; }
-    header h1 { font-size: 2rem; font-weight: 700; letter-spacing: 1px; }
-    header p { margin-top: 8px; font-size: 1rem; opacity: 0.85; }
-    .container { max-width: 960px; margin: 30px auto; padding: 0 16px; }
-    .search-box { display: flex; gap: 10px; margin-bottom: 20px; }
-    .search-box input { flex: 1; padding: 12px 16px; border-radius: 8px; border: 1px solid #30363d; background: #161b22; color: #e6edf3; font-size: 1rem; outline: none; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.6; }
+    header { background: linear-gradient(135deg, #1f6feb, #388bfd); padding: 40px 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+    header p { font-size: 1.1rem; opacity: 0.9; }
+    .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+    .search-section { background: #161b22; padding: 25px; border-radius: 12px; border: 1px solid #30363d; margin-bottom: 30px; position: sticky; top: 10px; z-index: 100; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .search-box { display: flex; gap: 15px; margin-bottom: 20px; }
+    .search-box input { flex: 1; padding: 14px 20px; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: #e6edf3; font-size: 1rem; outline: none; transition: border-color 0.3s; }
     .search-box input:focus { border-color: #388bfd; }
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
-    .filters select { padding: 10px 14px; border-radius: 8px; border: 1px solid #30363d; background: #161b22; color: #e6edf3; font-size: 0.9rem; cursor: pointer; }
-    .filters select:focus { border-color: #388bfd; outline: none; }
-    .stats { font-size: 0.9rem; color: #8b949e; margin-bottom: 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; transition: border-color 0.2s, transform 0.2s; }
-    .card:hover { border-color: #388bfd; transform: translateY(-2px); }
-    .card .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px; background: #1f6feb33; color: #388bfd; border: 1px solid #1f6feb55; }
-    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; color: #e6edf3; }
-    .card p { font-size: 0.85rem; color: #8b949e; line-height: 1.5; margin-bottom: 12px; }
-    .card .meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #8b949e; }
-    .card .meta .duracion { background: #21262d; padding: 3px 8px; border-radius: 6px; }
-    .card .meta .nivel { color: #3fb950; }
-    .no-results { text-align: center; padding: 60px 20px; color: #8b949e; }
-    .no-results span { font-size: 3rem; display: block; margin-bottom: 12px; }
-    footer { text-align: center; padding: 30px; color: #8b949e; font-size: 0.85rem; margin-top: 40px; border-top: 1px solid #21262d; }
+    .filters { display: flex; flex-wrap: wrap; gap: 15px; }
+    .filters select { padding: 12px 16px; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: #e6edf3; font-size: 0.9rem; cursor: pointer; outline: none; min-width: 180px; }
+    .stats { margin-bottom: 20px; font-weight: 600; color: #8b949e; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 24px; transition: all 0.3s ease; display: flex; flex-direction: column; }
+    .card:hover { border-color: #388bfd; transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+    .card .category { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; background: rgba(56, 139, 253, 0.15); color: #58a6ff; border: 1px solid rgba(56, 139, 253, 0.4); margin-bottom: 15px; align-self: flex-start; }
+    .card h3 { font-size: 1.1rem; color: #f0f6fc; margin-bottom: 12px; line-height: 1.4; }
+    .card .details { font-size: 0.85rem; color: #8b949e; margin-top: auto; padding-top: 15px; border-top: 1px solid #30363d; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card .details div { display: flex; align-items: center; gap: 6px; }
+    .card .price { margin-top: 15px; font-size: 1.1rem; font-weight: 700; color: #3fb950; text-align: right; }
+    .no-results { grid-column: 1 / -1; text-align: center; padding: 80px 20px; color: #8b949e; }
+    footer { text-align: center; padding: 40px; border-top: 1px solid #30363d; margin-top: 60px; color: #8b949e; font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Buscador de Cursos AF - Catalogo 2026</h1>
-    <p>Encuentra tu formacion ideal de forma rapida y sencilla</p>
+    <h1>Catálogo de Cursos Vitaly 2026</h1>
+    <p>Buscador oficial de formación especializada</p>
   </header>
   <div class="container">
-    <div class="search-box">
-      <input type="text" id="busqueda" placeholder="Buscar curso por nombre, descripcion o area..." oninput="filtrar()">
+    <div class="search-section">
+      <div class="search-box">
+        <input type="text" id="busqueda" placeholder="Buscar por nombre de curso o código..." oninput="filtrar()">
+      </div>
+      <div class="filters">
+        <select id="filtroFamilia" onchange="filtrar()">
+          <option value="">Todas las familias</option>
+        </select>
+        <select id="filtroModalidad" onchange="filtrar()">
+          <option value="">Todas las modalidades</option>
+        </select>
+      </div>
     </div>
-    <div class="filters">
-      <select id="filtroCat" onchange="filtrar()">
-        <option value="">Todas las categorias</option>
-        <option value="Informatica">Informatica</option>
-        <option value="Administracion">Administracion</option>
-        <option value="Comercio">Comercio</option>
-        <option value="Idiomas">Idiomas</option>
-        <option value="Prevencion">Prevencion de Riesgos</option>
-        <option value="Hosteleria">Hosteleria</option>
-        <option value="Salud">Salud y Bienestar</option>
-        <option value="Marketing">Marketing Digital</option>
-      </select>
-      <select id="filtroNivel" onchange="filtrar()">
-        <option value="">Todos los niveles</option>
-        <option value="Basico">Basico</option>
-        <option value="Intermedio">Intermedio</option>
-        <option value="Avanzado">Avanzado</option>
-      </select>
-      <select id="filtroModalidad" onchange="filtrar()">
-        <option value="">Todas las modalidades</option>
-        <option value="Online">Online</option>
-        <option value="Presencial">Presencial</option>
-        <option value="Mixta">Mixta</option>
-      </select>
-    </div>
-    <div class="stats" id="stats"></div>
+    <div class="stats" id="stats">Cargando cursos...</div>
     <div class="grid" id="grid"></div>
   </div>
-  <footer>Buscador AF Cursos Catalogo 2026 - Formacion Profesional</footer>
+  <footer>© 2026 Vitaly Formación - Todos los derechos reservados.</footer>
   <script>
     const cursos = [
-      { nombre: "Excel Avanzado para Empresas", categoria: "Informatica", descripcion: "Domina tablas dinamicas, macros y formulas complejas en Excel para entornos profesionales.", duracion: "60h", nivel: "Avanzado", modalidad: "Online" },
-      { nombre: "Gestion Administrativa", categoria: "Administracion", descripcion: "Aprende a gestionar documentacion, archivos y procedimientos administrativos eficientemente.", duracion: "90h", nivel: "Basico", modalidad: "Presencial" },
-      { nombre: "Ingles de Negocios B2", categoria: "Idiomas", descripcion: "Comunicacion profesional en ingles: correos, reuniones y presentaciones empresariales.", duracion: "120h", nivel: "Intermedio", modalidad: "Mixta" },
-      { nombre: "Prevencion de Riesgos Laborales", categoria: "Prevencion", descripcion: "Formacion basica en PRL obligatoria para trabajadores de cualquier sector.", duracion: "20h", nivel: "Basico", modalidad: "Online" },
-      { nombre: "Marketing Digital y Redes Sociales", categoria: "Marketing", descripcion: "Estrategias de marketing online, SEO, SEM y gestion de redes sociales para empresas.", duracion: "80h", nivel: "Intermedio", modalidad: "Online" },
-      { nombre: "Atencion al Cliente", categoria: "Comercio", descripcion: "Tecnicas de comunicacion, gestion de reclamaciones y fidelizacion de clientes.", duracion: "40h", nivel: "Basico", modalidad: "Presencial" },
-      { nombre: "Word y PowerPoint Profesional", categoria: "Informatica", descripcion: "Crea documentos e informes de alto impacto con herramientas de Microsoft Office.", duracion: "30h", nivel: "Basico", modalidad: "Online" },
-      { nombre: "Contabilidad Basica", categoria: "Administracion", descripcion: "Fundamentos de contabilidad, balance, cuentas anuales y registro de asientos.", duracion: "60h", nivel: "Basico", modalidad: "Presencial" },
-      { nombre: "Hosteleria y Restauracion", categoria: "Hosteleria", descripcion: "Formacion en sala, bar, cocina y atencion al cliente en establecimientos hoteleros.", duracion: "150h", nivel: "Basico", modalidad: "Presencial" },
-      { nombre: "Primeros Auxilios Basicos", categoria: "Salud", descripcion: "RCP, manejo de emergencias y actuacion ante accidentes en el entorno laboral.", duracion: "20h", nivel: "Basico", modalidad: "Presencial" },
-      { nombre: "Comercio Electronico", categoria: "Comercio", descripcion: "Crea y gestiona tiendas online: plataformas, pagos, logistica y estrategia digital.", duracion: "70h", nivel: "Intermedio", modalidad: "Online" },
-      { nombre: "Programacion Web con Python", categoria: "Informatica", descripcion: "Fundamentos de Python aplicados al desarrollo web con frameworks modernos.", duracion: "100h", nivel: "Avanzado", modalidad: "Online" },
-      { nombre: "Aleman Nivel A1", categoria: "Idiomas", descripcion: "Iniciacion al idioma aleman: vocabulario, gramatica basica y expresion oral.", duracion: "80h", nivel: "Basico", modalidad: "Online" },
-      { nombre: "Nutricion y Salud Laboral", categoria: "Salud", descripcion: "Habitos saludables, ergonomia, gestion del estres y bienestar en el trabajo.", duracion: "30h", nivel: "Basico", modalidad: "Online" },
-      { nombre: "Google Ads y Facebook Ads", categoria: "Marketing", descripcion: "Crea y optimiza campanas publicitarias de pago en las principales plataformas digitales.", duracion: "50h", nivel: "Avanzado", modalidad: "Online" },
-      { nombre: "Recepcion y Conserjeria Hotelera", categoria: "Hosteleria", descripcion: "Protocolos de recepcion, check-in/out, gestion de reservas y atencion al huesped.", duracion: "80h", nivel: "Intermedio", modalidad: "Mixta" },
+      { codigo: "3514", nombre: "ARTES GRÁFICAS RIESGOS ESPECÍFICOS Y SUS MEDIDAS PREVENTIVAS.", familia: "PREVENCIÓN DE RIESGOS LABORALES Y MEDIOAMBIENTE", modalidad: "PRESENCIAL", horas: "2.0", precio: "18.00 €" },
+      { codigo: "11568", nombre: "CURSO INICIAL EN REANIMACIÓN CARDIOPULMONAR Y USO DE DESFIBRILADOR SEMIAUTOMÁTICO", familia: "PREVENCIÓN DE RIESGOS LABORALES Y MEDIOAMBIENTE", modalidad: "PRESENCIAL", horas: "6.0", precio: "78.00 €" },
+      { codigo: "10524", nombre: "INICIACIÓN A LAS NÓMINAS Y SEGUROS SOCIALES EN LA ADMINISTRACIÓN LOCAL", familia: "ADMINISTRACIÓN Y GESTIÓN", modalidad: "ONLINE", horas: "40.0", precio: "300.00 €" },
+      { codigo: "5931", nombre: "PRODUCTOS QUIMICOS Y ALMACENAMIENTO 4 H", familia: "PREVENCIÓN DE RIESGOS LABORALES Y MEDIOAMBIENTE", modalidad: "PRESENCIAL", horas: "4.0", precio: "52.00 €" },
+      { codigo: "5145", nombre: "PRODUCTOS QUIMICOS 6 H", familia: "PREVENCIÓN DE RIESGOS LABORALES Y MEDIOAMBIENTE", modalidad: "PRESENCIAL", horas: "6.0", precio: "78.00 €" },
+      { codigo: "5418", nombre: "ACCESS 2016 AVANZADO", familia: "INFORMÁTICA", modalidad: "ONLINE", horas: "35.0", precio: "262.50 €" },
+      { codigo: "10521", nombre: "ACCESS 2016 BÁSICO", familia: "INFORMÁTICA", modalidad: "ONLINE", horas: "30.0", precio: "225.00 €" },
+      { codigo: "11789", nombre: "ACOSO SEXUAL O RAZON DE SEXO Y VIOLENCIA", familia: "FORMACIÓN TRANSVERSAL", modalidad: "PRESENCIAL", horas: "2.0", precio: "15.00 €" },
+      { codigo: "5374", nombre: "ADMINISTRACIÓN ELECTRÓNICA. IDENTIFICACIÓN DIGITAL", familia: "ADMINISTRACIÓN Y GESTIÓN", modalidad: "ONLINE", horas: "35.0", precio: "262.50 €" },
+      { codigo: "2017", nombre: "ADMINISTRACION Y GESTION COMERCIAL", familia: "ADMINISTRACIÓN Y GESTIÓN", modalidad: "ONLINE", horas: "60.0", precio: "450.00 €" },
+      { codigo: "4572", nombre: "ADOBE INDESIGN. DISEÑO Y MAQUETACIÓN", familia: "DISEÑO Y ARTES GRÁFICAS", modalidad: "ONLINE", horas: "60.0", precio: "450.00 €" },
+      { codigo: "11086", nombre: "AGRICULTURA ECOLOGICA CONVERSION Y MANTENIMIENTO", familia: "INDUSTRIA", modalidad: "ONLINE", horas: "30.0", precio: "180.00 €" },
+      { codigo: "1784", nombre: "ALEMAN A1", familia: "IDIOMAS", modalidad: "ONLINE", horas: "110.0", precio: "600.00 €" },
+      { codigo: "5245", nombre: "ALÉRGENOS E INTOLERANCIAS ALIMENTARIAS UE 1169/2011", familia: "SANIDAD", modalidad: "ONLINE", horas: "25.0", precio: "187.50 €" },
+      { codigo: "11538", nombre: "ALERGIAS E INTOLERANCIAS ALIMENTARIAS AF CUALTIS 5040", familia: "PROMOCIÓN DE LA SALUD", modalidad: "PRESENCIAL", horas: "4.0", precio: "45.00 €" },
+      { codigo: "6332", nombre: "BUSINESS INTELLIGENCE CON EXCEL POWER BI", familia: "INFORMÁTICA", modalidad: "ONLINE", horas: "30.0", precio: "225.00 €" },
+      { codigo: "11337", nombre: "CHATGPT APLICADO A LA DOCENCIA Y CONTENIDOS", familia: "INTELIGENCIA ARTIFICIAL IA", modalidad: "ONLINE", horas: "30.0", precio: "225.00 €" },
+      { codigo: "13831", nombre: "CHATGPT, GEMINI, COPILOT Y OTRAS HERRAMIENTAS DE IA", familia: "INTELIGENCIA ARTIFICIAL IA", modalidad: "ONLINE", horas: "35.0", precio: "262.50 €" },
+      { codigo: "11055", nombre: "CIBERSEGURIDAD", familia: "INFORMÁTICA", modalidad: "PRESENCIAL", horas: "6.0", precio: "78.00 €" },
+      { codigo: "12640", nombre: "COMMUNITY MANAGER", familia: "COMERCIO Y MARKETING", modalidad: "ONLINE", horas: "40.0", precio: "300.00 €" },
+      { codigo: "5092", nombre: "CONOCIMIENTOS OFIMÁTICOS AVANZADOS - OFFICE 2016", familia: "INFORMÁTICA", modalidad: "ONLINE", horas: "60.0", precio: "450.00 €" },
+      { codigo: "15041", nombre: "POWER QUERY CON EXCEL", familia: "INFORMÁTICA", modalidad: "ONLINE", horas: "30.0", precio: "245.00 €" },
+      { codigo: "11026", nombre: "CURSO DE LINKEDIN PARA NETWORKING", familia: "INFORMÁTICA", modalidad: "ONLINE", horas: "50.0", precio: "375.00 €" },
+      { codigo: "12207", nombre: "SEO Y POSICIONAMIENTO WEB", familia: "INFORMÁTICA", modalidad: "ONLINE", horas: "30.0", precio: "225.00 €" },
+      { codigo: "6328", nombre: "COMUNICACIÓN ASERTIVA", familia: "PREVENCIÓN DE RIESGOS LABORALES Y MEDIOAMBIENTE", modalidad: "PRESENCIAL", horas: "8.0", precio: "104.00 €" }
     ];
+
+    function cargarFiltros() {
+      const familias = [...new Set(cursos.map(c => c.familia))].sort();
+      const modalidades = [...new Set(cursos.map(c => c.modalidad))].sort();
+      const selFam = document.getElementById('filtroFamilia');
+      const selMod = document.getElementById('filtroModalidad');
+      familias.forEach(f => {
+        const opt = document.createElement('option');
+        opt.value = f; opt.textContent = f;
+        selFam.appendChild(opt);
+      });
+      modalidades.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m; opt.textContent = m;
+        selMod.appendChild(opt);
+      });
+    }
+
     function filtrar() {
       const texto = document.getElementById('busqueda').value.toLowerCase();
-      const cat = document.getElementById('filtroCat').value;
-      const nivel = document.getElementById('filtroNivel').value;
-      const modalidad = document.getElementById('filtroModalidad').value;
-      const resultado = cursos.filter(c => {
-        const matchTexto = !texto || c.nombre.toLowerCase().includes(texto) || c.descripcion.toLowerCase().includes(texto) || c.categoria.toLowerCase().includes(texto);
-        const matchCat = !cat || c.categoria === cat;
-        const matchNivel = !nivel || c.nivel === nivel;
-        const matchMod = !modalidad || c.modalidad === modalidad;
-        return matchTexto && matchCat && matchNivel && matchMod;
+      const fam = document.getElementById('filtroFamilia').value;
+      const mod = document.getElementById('filtroModalidad').value;
+      const filtrados = cursos.filter(c => {
+        const matchTxt = !texto || c.nombre.toLowerCase().includes(texto) || c.codigo.includes(texto);
+        const matchFam = !fam || c.familia === fam;
+        const matchMod = !mod || c.modalidad === mod;
+        return matchTxt && matchFam && matchMod;
       });
-      renderizar(resultado);
+      renderizar(filtrados);
     }
+
     function renderizar(lista) {
       const grid = document.getElementById('grid');
       const stats = document.getElementById('stats');
-      stats.textContent = lista.length + ' curso(s) encontrado(s)';
+      stats.textContent = lista.length + ' cursos encontrados';
       if (lista.length === 0) {
-        grid.innerHTML = '<div class="no-results"><span>&#128214;</span>No se encontraron cursos con ese criterio.<br>Prueba con otros filtros.</div>';
+        grid.innerHTML = '<div class="no-results"><h3>No se han encontrado cursos</h3><p>Prueba con otros términos o filtros</p></div>';
         return;
       }
       grid.innerHTML = lista.map(c => `
         <div class="card">
-          <span class="badge">${c.categoria}</span>
+          <span class="category">${c.familia}</span>
           <h3>${c.nombre}</h3>
-          <p>${c.descripcion}</p>
-          <div class="meta">
-            <span class="duracion">&#128337; ${c.duracion}</span>
-            <span class="nivel">${c.nivel}</span>
-            <span>${c.modalidad}</span>
+          <p style="font-size:0.8rem; color:#8b949e; margin-bottom:10px;">Cod: ${c.codigo}</p>
+          <div class="details">
+            <div><span>⏱️</span> ${c.horas} h</div>
+            <div><span>🏫</span> ${c.modalidad}</div>
           </div>
+          <div class="price">${c.precio}</div>
         </div>
       `).join('');
     }
-    filtrar();
+
+    cargarFiltros();
+    renderizar(cursos);
   </script>
 </body>
 </html>
