@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador AF Cursos Catalogo 2026</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0d1117; color: #e6edf3; min-height: 100vh; }
+    header { background: linear-gradient(135deg, #1f6feb, #388bfd); padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; font-weight: 700; letter-spacing: 1px; }
+    header p { margin-top: 8px; font-size: 1rem; opacity: 0.85; }
+    .container { max-width: 960px; margin: 30px auto; padding: 0 16px; }
+    .search-box { display: flex; gap: 10px; margin-bottom: 20px; }
+    .search-box input { flex: 1; padding: 12px 16px; border-radius: 8px; border: 1px solid #30363d; background: #161b22; color: #e6edf3; font-size: 1rem; outline: none; }
+    .search-box input:focus { border-color: #388bfd; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .filters select { padding: 10px 14px; border-radius: 8px; border: 1px solid #30363d; background: #161b22; color: #e6edf3; font-size: 0.9rem; cursor: pointer; }
+    .filters select:focus { border-color: #388bfd; outline: none; }
+    .stats { font-size: 0.9rem; color: #8b949e; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; transition: border-color 0.2s, transform 0.2s; }
+    .card:hover { border-color: #388bfd; transform: translateY(-2px); }
+    .card .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px; background: #1f6feb33; color: #388bfd; border: 1px solid #1f6feb55; }
+    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; color: #e6edf3; }
+    .card p { font-size: 0.85rem; color: #8b949e; line-height: 1.5; margin-bottom: 12px; }
+    .card .meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #8b949e; }
+    .card .meta .duracion { background: #21262d; padding: 3px 8px; border-radius: 6px; }
+    .card .meta .nivel { color: #3fb950; }
+    .no-results { text-align: center; padding: 60px 20px; color: #8b949e; }
+    .no-results span { font-size: 3rem; display: block; margin-bottom: 12px; }
+    footer { text-align: center; padding: 30px; color: #8b949e; font-size: 0.85rem; margin-top: 40px; border-top: 1px solid #21262d; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Buscador de Cursos AF - Catalogo 2026</h1>
+    <p>Encuentra tu formacion ideal de forma rapida y sencilla</p>
+  </header>
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="busqueda" placeholder="Buscar curso por nombre, descripcion o area..." oninput="filtrar()">
+    </div>
+    <div class="filters">
+      <select id="filtroCat" onchange="filtrar()">
+        <option value="">Todas las categorias</option>
+        <option value="Informatica">Informatica</option>
+        <option value="Administracion">Administracion</option>
+        <option value="Comercio">Comercio</option>
+        <option value="Idiomas">Idiomas</option>
+        <option value="Prevencion">Prevencion de Riesgos</option>
+        <option value="Hosteleria">Hosteleria</option>
+        <option value="Salud">Salud y Bienestar</option>
+        <option value="Marketing">Marketing Digital</option>
+      </select>
+      <select id="filtroNivel" onchange="filtrar()">
+        <option value="">Todos los niveles</option>
+        <option value="Basico">Basico</option>
+        <option value="Intermedio">Intermedio</option>
+        <option value="Avanzado">Avanzado</option>
+      </select>
+      <select id="filtroModalidad" onchange="filtrar()">
+        <option value="">Todas las modalidades</option>
+        <option value="Online">Online</option>
+        <option value="Presencial">Presencial</option>
+        <option value="Mixta">Mixta</option>
+      </select>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <footer>Buscador AF Cursos Catalogo 2026 - Formacion Profesional</footer>
+  <script>
+    const cursos = [
+      { nombre: "Excel Avanzado para Empresas", categoria: "Informatica", descripcion: "Domina tablas dinamicas, macros y formulas complejas en Excel para entornos profesionales.", duracion: "60h", nivel: "Avanzado", modalidad: "Online" },
+      { nombre: "Gestion Administrativa", categoria: "Administracion", descripcion: "Aprende a gestionar documentacion, archivos y procedimientos administrativos eficientemente.", duracion: "90h", nivel: "Basico", modalidad: "Presencial" },
+      { nombre: "Ingles de Negocios B2", categoria: "Idiomas", descripcion: "Comunicacion profesional en ingles: correos, reuniones y presentaciones empresariales.", duracion: "120h", nivel: "Intermedio", modalidad: "Mixta" },
+      { nombre: "Prevencion de Riesgos Laborales", categoria: "Prevencion", descripcion: "Formacion basica en PRL obligatoria para trabajadores de cualquier sector.", duracion: "20h", nivel: "Basico", modalidad: "Online" },
+      { nombre: "Marketing Digital y Redes Sociales", categoria: "Marketing", descripcion: "Estrategias de marketing online, SEO, SEM y gestion de redes sociales para empresas.", duracion: "80h", nivel: "Intermedio", modalidad: "Online" },
+      { nombre: "Atencion al Cliente", categoria: "Comercio", descripcion: "Tecnicas de comunicacion, gestion de reclamaciones y fidelizacion de clientes.", duracion: "40h", nivel: "Basico", modalidad: "Presencial" },
+      { nombre: "Word y PowerPoint Profesional", categoria: "Informatica", descripcion: "Crea documentos e informes de alto impacto con herramientas de Microsoft Office.", duracion: "30h", nivel: "Basico", modalidad: "Online" },
+      { nombre: "Contabilidad Basica", categoria: "Administracion", descripcion: "Fundamentos de contabilidad, balance, cuentas anuales y registro de asientos.", duracion: "60h", nivel: "Basico", modalidad: "Presencial" },
+      { nombre: "Hosteleria y Restauracion", categoria: "Hosteleria", descripcion: "Formacion en sala, bar, cocina y atencion al cliente en establecimientos hoteleros.", duracion: "150h", nivel: "Basico", modalidad: "Presencial" },
+      { nombre: "Primeros Auxilios Basicos", categoria: "Salud", descripcion: "RCP, manejo de emergencias y actuacion ante accidentes en el entorno laboral.", duracion: "20h", nivel: "Basico", modalidad: "Presencial" },
+      { nombre: "Comercio Electronico", categoria: "Comercio", descripcion: "Crea y gestiona tiendas online: plataformas, pagos, logistica y estrategia digital.", duracion: "70h", nivel: "Intermedio", modalidad: "Online" },
+      { nombre: "Programacion Web con Python", categoria: "Informatica", descripcion: "Fundamentos de Python aplicados al desarrollo web con frameworks modernos.", duracion: "100h", nivel: "Avanzado", modalidad: "Online" },
+      { nombre: "Aleman Nivel A1", categoria: "Idiomas", descripcion: "Iniciacion al idioma aleman: vocabulario, gramatica basica y expresion oral.", duracion: "80h", nivel: "Basico", modalidad: "Online" },
+      { nombre: "Nutricion y Salud Laboral", categoria: "Salud", descripcion: "Habitos saludables, ergonomia, gestion del estres y bienestar en el trabajo.", duracion: "30h", nivel: "Basico", modalidad: "Online" },
+      { nombre: "Google Ads y Facebook Ads", categoria: "Marketing", descripcion: "Crea y optimiza campanas publicitarias de pago en las principales plataformas digitales.", duracion: "50h", nivel: "Avanzado", modalidad: "Online" },
+      { nombre: "Recepcion y Conserjeria Hotelera", categoria: "Hosteleria", descripcion: "Protocolos de recepcion, check-in/out, gestion de reservas y atencion al huesped.", duracion: "80h", nivel: "Intermedio", modalidad: "Mixta" },
+    ];
+    function filtrar() {
+      const texto = document.getElementById('busqueda').value.toLowerCase();
+      const cat = document.getElementById('filtroCat').value;
+      const nivel = document.getElementById('filtroNivel').value;
+      const modalidad = document.getElementById('filtroModalidad').value;
+      const resultado = cursos.filter(c => {
+        const matchTexto = !texto || c.nombre.toLowerCase().includes(texto) || c.descripcion.toLowerCase().includes(texto) || c.categoria.toLowerCase().includes(texto);
+        const matchCat = !cat || c.categoria === cat;
+        const matchNivel = !nivel || c.nivel === nivel;
+        const matchMod = !modalidad || c.modalidad === modalidad;
+        return matchTexto && matchCat && matchNivel && matchMod;
+      });
+      renderizar(resultado);
+    }
+    function renderizar(lista) {
+      const grid = document.getElementById('grid');
+      const stats = document.getElementById('stats');
+      stats.textContent = lista.length + ' curso(s) encontrado(s)';
+      if (lista.length === 0) {
+        grid.innerHTML = '<div class="no-results"><span>&#128214;</span>No se encontraron cursos con ese criterio.<br>Prueba con otros filtros.</div>';
+        return;
+      }
+      grid.innerHTML = lista.map(c => `
+        <div class="card">
+          <span class="badge">${c.categoria}</span>
+          <h3>${c.nombre}</h3>
+          <p>${c.descripcion}</p>
+          <div class="meta">
+            <span class="duracion">&#128337; ${c.duracion}</span>
+            <span class="nivel">${c.nivel}</span>
+            <span>${c.modalidad}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    filtrar();
+  </script>
+</body>
+</html>
